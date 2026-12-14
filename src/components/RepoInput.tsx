@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Github, Sparkles, Loader2 } from 'lucide-react';
+import { Github, ArrowRight, Loader2 } from 'lucide-react';
 
 interface RepoInputProps {
   onGenerate: (url: string) => void;
@@ -25,55 +25,55 @@ export function RepoInput({ onGenerate, isLoading }: RepoInputProps) {
   ];
 
   return (
-    <div className="w-full max-w-2xl mx-auto space-y-3 sm:space-y-4">
-      <form onSubmit={handleSubmit} className="relative">
-        <div className="relative glow-border rounded-xl">
-          <div className="relative flex flex-col sm:flex-row items-stretch sm:items-center bg-card rounded-xl overflow-hidden">
-            <div className="flex items-center flex-1">
-              <div className="pl-3 sm:pl-4 text-muted-foreground">
-                <Github className="w-5 h-5" />
+    <div className="w-full space-y-3">
+      <form onSubmit={handleSubmit}>
+        <div className="specimen-sheet rounded-lg p-1.5 transition-all duration-200 focus-within:border-foreground/60 focus-within:ring-2 focus-within:ring-primary/15">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-1.5">
+            <div className="flex items-center flex-1 min-w-0">
+              <div className="pl-3 pr-1 text-muted-foreground shrink-0">
+                <Github className="w-4 h-4" />
               </div>
               <Input
                 type="text"
                 value={url}
                 onChange={(e) => setUrl(e.target.value)}
-                placeholder="Paste a GitHub repo URL..."
-                className="flex-1 border-0 bg-transparent text-foreground placeholder:text-muted-foreground focus-visible:ring-0 focus-visible:ring-offset-0 h-12 sm:h-14 text-sm sm:text-base px-3"
+                placeholder="https://github.com/owner/repository"
+                aria-label="GitHub repository URL"
+                className="flex-1 border-0 bg-transparent text-foreground font-mono text-sm placeholder:text-muted-foreground/70 focus-visible:ring-0 focus-visible:ring-offset-0 h-11 px-2.5"
                 disabled={isLoading}
               />
             </div>
-            <div className="px-2 pb-2 sm:pb-0 sm:pr-2 sm:px-0">
-              <Button
-                type="submit"
-                variant="glow"
-                size="lg"
-                disabled={!url.trim() || isLoading}
-                className="w-full sm:w-auto sm:min-w-[140px] h-10 sm:h-11"
-              >
-                {isLoading ? (
-                  <>
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                    Generating...
-                  </>
-                ) : (
-                  <>
-                    <Sparkles className="w-4 h-4" />
-                    Generate
-                  </>
-                )}
-              </Button>
-            </div>
+            <Button
+              type="submit"
+              variant="default"
+              size="lg"
+              disabled={!url.trim() || isLoading}
+              className="w-full sm:w-auto sm:min-w-[144px] h-11 rounded-md font-medium px-5"
+            >
+              {isLoading ? (
+                <>
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                  <span>Generating</span>
+                </>
+              ) : (
+                <>
+                  <span>Generate README</span>
+                  <ArrowRight className="w-4 h-4" />
+                </>
+              )}
+            </Button>
           </div>
         </div>
       </form>
 
-      <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 text-sm">
-        <span className="text-muted-foreground text-xs sm:text-sm">Try:</span>
+      <div className="flex flex-wrap items-center gap-2 text-xs">
+        <span className="text-muted-foreground font-medium">Examples:</span>
         {placeholderExamples.map((example) => (
           <button
             key={example}
+            type="button"
             onClick={() => setUrl(example)}
-            className="px-2.5 sm:px-3 py-1 rounded-full bg-secondary text-secondary-foreground hover:bg-secondary/80 transition-colors font-mono text-[10px] sm:text-xs truncate max-w-[140px] sm:max-w-[200px]"
+            className="px-2.5 py-1 rounded-md bg-card border border-border text-muted-foreground hover:text-foreground hover:border-foreground/40 transition-colors font-mono text-[11px] truncate max-w-[180px] sm:max-w-none"
             disabled={isLoading}
           >
             {example.replace('https://github.com/', '')}

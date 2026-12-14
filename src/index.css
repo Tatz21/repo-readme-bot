@@ -2,64 +2,54 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
-
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222 47% 11%;
-    --card: 0 0% 98%;
-    --card-foreground: 222 47% 11%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
-    --primary: 173 80% 40%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 210 20% 94%;
-    --secondary-foreground: 222 47% 11%;
-    --muted: 210 20% 96%;
-    --muted-foreground: 215 16% 47%;
-    --accent: 173 70% 35%;
+    --background: 40 28% 95%;
+    --foreground: 220 9% 9%;
+    --card: 40 33% 98%;
+    --card-foreground: 220 9% 9%;
+    --popover: 40 33% 98%;
+    --popover-foreground: 220 9% 9%;
+    --primary: 10 73% 50%;
+    --primary-foreground: 40 33% 98%;
+    --secondary: 40 16% 89%;
+    --secondary-foreground: 220 9% 14%;
+    --muted: 40 18% 91%;
+    --muted-foreground: 220 6% 38%;
+    --accent: 221 83% 53%;
     --accent-foreground: 0 0% 100%;
-    --destructive: 0 72% 51%;
+    --destructive: 0 72% 48%;
     --destructive-foreground: 0 0% 98%;
-    --border: 214 20% 88%;
-    --input: 214 20% 88%;
-    --ring: 173 80% 40%;
-    --radius: 0.75rem;
-    --glow-primary: 173 80% 40%;
-    --glow-secondary: 200 90% 50%;
-    --gradient-start: 173 80% 40%;
-    --gradient-end: 200 90% 50%;
-    --code-bg: 210 20% 96%;
-    --terminal-green: 142 70% 40%;
+    --border: 40 14% 84%;
+    --input: 40 14% 82%;
+    --ring: 10 73% 50%;
+    --radius: 0.5rem;
+    --code-bg: 40 20% 92%;
+    --terminal-green: 152 60% 34%;
   }
 
   .dark {
-    --background: 220 20% 6%;
-    --foreground: 210 20% 95%;
-    --card: 220 18% 10%;
-    --card-foreground: 210 20% 95%;
-    --popover: 220 18% 10%;
-    --popover-foreground: 210 20% 95%;
-    --primary: 173 80% 50%;
-    --primary-foreground: 220 20% 6%;
-    --secondary: 220 16% 16%;
-    --secondary-foreground: 210 20% 95%;
-    --muted: 220 14% 14%;
-    --muted-foreground: 215 16% 55%;
-    --accent: 173 70% 40%;
-    --accent-foreground: 210 20% 95%;
+    --background: 220 10% 6%;
+    --foreground: 40 20% 93%;
+    --card: 220 11% 9%;
+    --card-foreground: 40 20% 93%;
+    --popover: 220 11% 9%;
+    --popover-foreground: 40 20% 93%;
+    --primary: 10 82% 58%;
+    --primary-foreground: 220 10% 6%;
+    --secondary: 220 10% 14%;
+    --secondary-foreground: 40 20% 90%;
+    --muted: 220 10% 13%;
+    --muted-foreground: 220 8% 60%;
+    --accent: 217 91% 60%;
+    --accent-foreground: 220 10% 6%;
     --destructive: 0 72% 55%;
-    --destructive-foreground: 210 20% 98%;
-    --border: 220 16% 18%;
-    --input: 220 16% 18%;
-    --ring: 173 80% 50%;
-    --glow-primary: 173 80% 50%;
-    --glow-secondary: 200 90% 60%;
-    --gradient-start: 173 80% 50%;
-    --gradient-end: 200 90% 60%;
-    --code-bg: 220 20% 8%;
-    --terminal-green: 142 70% 55%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 220 10% 17%;
+    --input: 220 10% 19%;
+    --ring: 10 82% 58%;
+    --code-bg: 220 12% 11%;
+    --terminal-green: 152 60% 50%;
   }
 }
 
@@ -68,67 +58,41 @@
     @apply border-border;
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     @apply bg-background text-foreground font-sans antialiased;
-    font-family: 'Inter', system-ui, sans-serif;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    caret-color: hsl(var(--primary));
+  }
+
+  ::selection {
+    background-color: hsl(var(--primary) / 0.18);
+    color: hsl(var(--foreground));
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+    text-wrap: balance;
   }
 
   code, pre, .font-mono {
-    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    font-family: 'JetBrains Mono', monospace;
   }
 }
 
 @layer components {
-  /* Glow border effect */
-  .glow-border {
-    position: relative;
+  /* Editorial surface elevation */
+  .specimen-sheet {
+    background-color: hsl(var(--card));
+    border: 1px solid hsl(var(--border));
+    box-shadow: 0 1px 2px hsl(220 10% 10% / 0.04), 0 12px 32px -12px hsl(220 10% 10% / 0.08);
   }
 
-  .glow-border::before {
-    content: '';
-    position: absolute;
-    inset: -1px;
-    border-radius: inherit;
-    padding: 1px;
-    background: linear-gradient(135deg, hsl(var(--gradient-start)), hsl(var(--gradient-end)));
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    opacity: 0.5;
-    transition: opacity 0.3s ease;
-  }
-
-  .glow-border:hover::before {
-    opacity: 1;
-  }
-
-  /* Gradient text */
-  .text-gradient {
-    background: linear-gradient(135deg, hsl(var(--gradient-start)), hsl(var(--gradient-end)));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .animated-gradient-text {
-    background: linear-gradient(90deg, hsl(var(--gradient-start)), hsl(var(--gradient-end)), hsl(var(--gradient-start)));
-    background-size: 200% auto;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    animation: gradient-shift 4s linear infinite;
-  }
-
-  .bg-gradient-primary {
-    background: linear-gradient(135deg, hsl(var(--gradient-start)), hsl(var(--gradient-end)));
-  }
-
-  .bg-grid-pattern {
-    background-image:
-      linear-gradient(to right, hsl(var(--border) / 0.3) 1px, transparent 1px),
-      linear-gradient(to bottom, hsl(var(--border) / 0.3) 1px, transparent 1px);
-    background-size: 40px 40px;
+  .dark .specimen-sheet {
+    box-shadow: 0 1px 2px hsl(0 0% 0% / 0.25), 0 16px 36px -12px hsl(0 0% 0% / 0.45);
   }
 
   /* Skeleton shimmer */
@@ -156,81 +120,69 @@
     50% { opacity: 0; }
   }
 
-  /* Glow animation */
-  .animate-glow {
-    animation: glow 2s ease-in-out infinite alternate;
-  }
-
-  @keyframes glow {
-    from { box-shadow: 0 0 20px -10px hsl(var(--glow-primary)); }
-    to { box-shadow: 0 0 40px -10px hsl(var(--glow-primary)); }
-  }
-
-  .animate-pulse-slow {
-    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-  }
-
-  .animate-float {
-    animation: float 6s ease-in-out infinite;
-  }
-
-  @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-10px); }
-  }
-
   /* Markdown preview styles */
   .markdown-preview {
-    @apply text-foreground;
+    @apply text-foreground max-w-none;
   }
 
   .markdown-preview h1 {
-    @apply text-2xl font-bold text-foreground mt-6 mb-4 pb-2 border-b border-border;
+    font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+    @apply text-2xl sm:text-3xl font-bold tracking-tight text-foreground mt-6 mb-4 pb-3 border-b border-border;
   }
 
   .markdown-preview h2 {
-    @apply text-xl font-semibold text-foreground mt-5 mb-3 pb-1.5 border-b border-border/50;
+    font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+    @apply text-xl font-semibold tracking-tight text-foreground mt-7 mb-3 pb-2 border-b border-border/70;
   }
 
   .markdown-preview h3 {
-    @apply text-lg font-medium text-foreground mt-4 mb-2;
+    font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+    @apply text-base font-semibold text-foreground mt-5 mb-2;
   }
 
   .markdown-preview p {
-    @apply text-muted-foreground mb-4 leading-relaxed;
+    @apply text-foreground/85 mb-4 leading-7;
   }
 
   .markdown-preview a {
-    @apply text-primary hover:underline transition-colors;
+    @apply text-primary underline underline-offset-4 decoration-primary/40 hover:decoration-primary transition-colors;
   }
 
   .markdown-preview ul, .markdown-preview ol {
-    @apply text-muted-foreground mb-4 pl-6;
+    @apply text-foreground/85 mb-4 pl-6 space-y-1.5;
+  }
+
+  .markdown-preview ul {
+    @apply list-disc;
+  }
+
+  .markdown-preview ol {
+    @apply list-decimal;
   }
 
   .markdown-preview li {
-    @apply mb-1;
+    @apply leading-7;
   }
 
   .markdown-preview code {
-    @apply bg-muted px-1.5 py-0.5 rounded text-sm font-mono text-primary;
+    @apply bg-muted px-1.5 py-0.5 rounded text-[0.875em] font-mono text-foreground border border-border/60;
   }
 
   .markdown-preview pre {
-    @apply bg-muted p-4 rounded-lg overflow-x-auto mb-4 border border-border/50 relative;
+    @apply bg-code-bg p-4 rounded-lg overflow-x-auto mb-4 border border-border relative;
   }
 
   .markdown-preview pre code {
-    @apply bg-transparent p-0 text-foreground text-sm leading-relaxed;
+    @apply bg-transparent p-0 border-0 text-foreground text-sm leading-relaxed;
     color: inherit;
   }
 
   .markdown-preview blockquote {
-    @apply border-l-4 border-primary/50 pl-4 italic text-muted-foreground my-4 bg-primary/5 py-2 pr-4 rounded-r-lg;
+    @apply border-l-2 border-primary pl-4 italic text-muted-foreground my-4 bg-muted/50 py-2.5 pr-4 rounded-r-md;
   }
 
   .markdown-preview img {
-    @apply rounded-lg max-w-full;
+    @apply rounded-md max-w-full;
   }
 
   .markdown-preview table {
@@ -246,7 +198,7 @@
   }
 
   .markdown-preview td {
-    @apply text-muted-foreground;
+    @apply text-foreground/80;
   }
 
   .markdown-preview hr {
@@ -264,12 +216,16 @@
 
   @keyframes copy-flash {
     0% { transform: scale(1); }
-    50% { transform: scale(1.1); }
+    50% { transform: scale(1.06); }
     100% { transform: scale(1); }
   }
 }
 
 @layer utilities {
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
   .scrollbar-thin {
     scrollbar-width: thin;
     scrollbar-color: hsl(var(--border)) transparent;

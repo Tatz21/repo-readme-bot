@@ -225,18 +225,26 @@ export function ReadmePreview({ readme, repoInfo, onReadmeUpdate, isStreaming, o
   ];
 
   return (
-    <div className="w-full max-w-4xl mx-auto space-y-4 animate-in fade-in slide-in-from-bottom-4 duration-500">
+    <div className="w-full max-w-5xl mx-auto space-y-4 animate-in fade-in duration-300">
       {/* Repo Info Header */}
-      <Card className="p-4 bg-card border-border">
+      <div className="specimen-sheet rounded-lg p-4 sm:p-5">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div className="space-y-1">
-            <div className="flex items-center gap-2">
-              <h3 className="font-semibold text-foreground">{repoInfo.owner}/{repoInfo.name}</h3>
-              <a href={repoInfo.url} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
+          <div className="space-y-1 min-w-0">
+            <div className="flex items-center gap-2.5 flex-wrap">
+              <h3 className="font-mono font-semibold text-base text-foreground truncate">
+                {repoInfo.owner}/{repoInfo.name}
+              </h3>
+              <a
+                href={repoInfo.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-muted-foreground hover:text-primary transition-colors"
+                aria-label="Open repository on GitHub"
+              >
                 <ExternalLink className="w-4 h-4" />
               </a>
               {isStreaming && (
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary/10 text-primary text-xs font-medium">
+                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-primary/10 text-primary text-xs font-mono font-medium">
                   <Loader2 className="w-3 h-3 animate-spin" />
                   Streaming
                 </span>
@@ -244,53 +252,52 @@ export function ReadmePreview({ readme, repoInfo, onReadmeUpdate, isStreaming, o
             </div>
             <p className="text-sm text-muted-foreground line-clamp-1">{repoInfo.description}</p>
           </div>
-          <div className="flex items-center gap-4 text-sm text-muted-foreground">
+          <div className="flex items-center gap-4 text-xs font-mono text-muted-foreground tabular-nums shrink-0">
             {repoInfo.language && (
               <span className="flex items-center gap-1.5">
-                <span className="w-3 h-3 rounded-full bg-primary" />
+                <span className="w-2.5 h-2.5 rounded-full bg-primary" />
                 {repoInfo.language}
               </span>
             )}
             <span className="flex items-center gap-1">
-              <Star className="w-4 h-4" />
+              <Star className="w-3.5 h-3.5" />
               {repoInfo.stars.toLocaleString()}
             </span>
             <span className="flex items-center gap-1">
-              <GitFork className="w-4 h-4" />
+              <GitFork className="w-3.5 h-3.5" />
               {repoInfo.forks.toLocaleString()}
             </span>
           </div>
         </div>
-      </Card>
-
-      {/* Regenerate hint */}
-      {!isStreaming && (
-        <div className="flex items-center gap-2 text-xs text-muted-foreground bg-secondary/50 px-3 py-2 rounded-lg">
-          <RefreshCw className="w-3 h-3" />
-          <span>Hover over any section in Preview mode to regenerate it</span>
-        </div>
-      )}
+      </div>
 
       {/* Actions Bar */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-        <div className="flex items-center gap-1 p-1 bg-secondary rounded-lg">
-          {viewButtons.map((btn) => {
-            const Icon = btn.icon;
-            return (
-              <button
-                key={btn.id}
-                onClick={() => setView(btn.id)}
-                className={`flex items-center gap-2 px-3 py-1.5 rounded-md text-sm font-medium transition-all duration-200 ${
-                  view === btn.id
-                    ? 'bg-card text-foreground shadow-sm'
-                    : 'text-muted-foreground hover:text-foreground'
-                }`}
-              >
-                <Icon className="w-4 h-4" />
-                <span className="hidden sm:inline">{btn.label}</span>
-              </button>
-            );
-          })}
+        <div className="flex items-center gap-3">
+          <div className="flex items-center gap-1 p-1 bg-secondary rounded-md border border-border">
+            {viewButtons.map((btn) => {
+              const Icon = btn.icon;
+              return (
+                <button
+                  key={btn.id}
+                  onClick={() => setView(btn.id)}
+                  className={`flex items-center gap-1.5 px-3 py-1 rounded text-xs font-medium transition-colors ${
+                    view === btn.id
+                      ? 'bg-card text-foreground shadow-sm'
+                      : 'text-muted-foreground hover:text-foreground'
+                  }`}
+                >
+                  <Icon className="w-3.5 h-3.5" />
+                  <span className="hidden sm:inline">{btn.label}</span>
+                </button>
+              );
+            })}
+          </div>
+          {!isStreaming && view === 'preview' && (
+            <span className="hidden md:inline text-xs text-muted-foreground">
+              Hover any section to edit or regenerate
+            </span>
+          )}
         </div>
 
         <div className="flex items-center gap-2">
@@ -300,9 +307,9 @@ export function ReadmePreview({ readme, repoInfo, onReadmeUpdate, isStreaming, o
             onClick={handleCopy}
             className={copied ? 'animate-copy-flash' : ''}
           >
-            {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+            {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
             {copied ? 'Copied' : 'Copy'}
-            <kbd className="hidden lg:inline ml-1 text-[10px] opacity-50 font-mono">⌘⇧C</kbd>
+            <kbd className="hidden lg:inline ml-1 text-[10px] opacity-60 font-mono">⌘⇧C</kbd>
           </Button>
           <Button
             variant="outline"
@@ -310,18 +317,18 @@ export function ReadmePreview({ readme, repoInfo, onReadmeUpdate, isStreaming, o
             onClick={handleCopyHtml}
             className={copiedHtml ? 'animate-copy-flash' : ''}
           >
-            {copiedHtml ? <Check className="w-4 h-4" /> : <FileCode className="w-4 h-4" />}
+            {copiedHtml ? <Check className="w-3.5 h-3.5" /> : <FileCode className="w-3.5 h-3.5" />}
             {copiedHtml ? 'Copied' : 'HTML'}
           </Button>
-          <Button variant="terminal" size="sm" onClick={handleDownload}>
-            <Download className="w-4 h-4" />
-            Download
+          <Button variant="default" size="sm" onClick={handleDownload}>
+            <Download className="w-3.5 h-3.5" />
+            Download .md
           </Button>
         </div>
       </div>
 
       {/* Content */}
-      <Card className="overflow-hidden border-border">
+      <div className="specimen-sheet rounded-lg overflow-hidden">
         {view === 'preview' && (
           <div ref={previewRef} className="p-6 md:p-8 markdown-preview max-h-[600px] overflow-y-auto scrollbar-thin">
             <MarkdownContent withSections />
@@ -351,7 +358,7 @@ export function ReadmePreview({ readme, repoInfo, onReadmeUpdate, isStreaming, o
             </div>
           </div>
         )}
-      </Card>
+      </div>
     </div>
   );
 }

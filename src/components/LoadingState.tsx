@@ -1,6 +1,6 @@
 export function LoadingState() {
   return (
-    <div className="w-full max-w-4xl mx-auto space-y-4 py-8 animate-in fade-in duration-500">
+    <div className="w-full max-w-5xl mx-auto space-y-4 py-4 animate-in fade-in duration-300">
       {/* Repo info skeleton */}
       <div className="rounded-xl border border-border bg-card p-4">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">

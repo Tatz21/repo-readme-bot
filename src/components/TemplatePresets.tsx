@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Code, Terminal, BookOpen, Cpu, Package } from 'lucide-react';
 import type { ReadmeOptions } from './StyleOptions';
 
@@ -53,16 +54,27 @@ const templates: Array<{
 ];
 
 export function TemplatePresets({ onSelect }: TemplatePresetsProps) {
+  const [active, setActive] = useState<string | null>(null);
+
   return (
-    <div className="flex flex-wrap items-center justify-center gap-2">
-      <span className="text-sm text-muted-foreground">Templates:</span>
+    <div className="flex flex-wrap items-center gap-2">
+      <span className="text-xs font-medium text-muted-foreground mr-1">Preset:</span>
       {templates.map((template) => {
         const Icon = template.icon;
+        const isActive = active === template.name;
         return (
           <button
             key={template.name}
-            onClick={() => onSelect(template.options, template.name)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-secondary/50 hover:bg-secondary text-sm text-secondary-foreground hover:text-foreground transition-all duration-200 hover:scale-105 active:scale-95 border border-transparent hover:border-primary/30"
+            type="button"
+            onClick={() => {
+              setActive(template.name);
+              onSelect(template.options, template.name);
+            }}
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-colors border ${
+              isActive
+                ? 'bg-foreground text-background border-foreground'
+                : 'bg-transparent text-muted-foreground border-border hover:text-foreground hover:border-foreground/40'
+            }`}
           >
             <Icon className="w-3.5 h-3.5" />
             {template.name}
